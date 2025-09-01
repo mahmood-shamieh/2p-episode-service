@@ -1,0 +1,26 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: episode-service
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/vod_test}
+    username: ${DB_USER_NAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: ${SHOW_QUERY:true}
+
+#logging:
+#  level:
+#    org:
+#      hibernate:
+#        SQL: DEBUG          # Logs the SQL with ? placeholders
+#    org.hibernate.orm.jdbc.bind: TRACE   # Logs the actual bound parameter values
+
